@@ -1,0 +1,25 @@
+GET http://localhost:3000/users
+
+GET http://localhost:3000/users/authors
+
+GET http://localhost:3000/users/1
+?page=1
+&pageSize=100
+
+POST http://localhost:3000/users
+Content-Type: application/json
+
+{
+    "name": "name",
+    "age": 10,
+    "email": "a1@g.co",
+    "password": "aA1234_"
+}
+
+PATCH http://localhost:3000/users
+Content-Type: application/json
+
+{
+    "id": 1,
+    "email": "a@g.co"
+}

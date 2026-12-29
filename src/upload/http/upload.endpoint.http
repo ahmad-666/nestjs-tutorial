@@ -1,0 +1,9 @@
+POST http://localhost:3000/upload
+Content-Type: multipart/form-data; boundary=myBoundary
+
+--myBoundary
+Content-Disposition: form-data; name="file"; filename="2.png"
+Content-Type: image/png
+
+< ./2.png
+--myBoundary--

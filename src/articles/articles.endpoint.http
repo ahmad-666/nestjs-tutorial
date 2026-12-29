@@ -1,0 +1,28 @@
+
+GET http://localhost:3000/articles
+?page=2
+&pageSize=2
+&search=title
+
+GET http://localhost:3000/articles/100
+
+DELETE http://localhost:3000/articles/4
+
+POST http://localhost:3000/articles 
+Content-Type: application/json 
+
+{
+  "type": "blog",
+  "title": "title3",
+  "content": "content",
+  "slug": "/",
+  "imgSrc": "http://example.co",
+  "publishON": "2026-12-13T10:58:52.992Z",
+  "tags": "tag",
+  "schema": "{\"key\":\"value\"}",
+  "meta": {
+    "value": "{ \"key3\":\"val2\" }"
+   },
+   "authorId": 2
+}
+

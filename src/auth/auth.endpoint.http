@@ -1,0 +1,16 @@
+POST http://localhost:3000/auth/signup 
+Content-Type: application/json
+
+{
+    "email": "test6@g.co",
+    "password": "123456",
+    "name": "new name"
+}
+
+POST http://localhost:3000/auth/signin
+Content-Type: application/json
+
+{
+    "email": "test@g.co",
+    "password": "123456"
+}
