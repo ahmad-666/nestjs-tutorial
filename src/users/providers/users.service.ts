@@ -15,6 +15,7 @@ import { ConfigService } from '@nestjs/config';
 import { CreateUsersDTO } from '../dtos/create-users.dto.js';
 import { Model } from 'mongoose';
 import { InjectModel } from '@nestjs/mongoose';
+import { RedisService } from '../../redis/redis.service.js';
 
 @Injectable()
 export class UserService {
@@ -25,6 +26,7 @@ export class UserService {
     private readonly dataSource: DataSource,
     @InjectModel(User1.name)
     private readonly userModel: Model<User1>,
+    private readonly redisService: RedisService,
   ) {}
 
   public async createUser(createUserDto: CreateUserDTO) {
@@ -68,17 +70,12 @@ export class UserService {
     }
   }
 
-  public findAll({ page, pageSize }: { page: number; pageSize: number }) {
-    throw new RequestTimeoutException();
-    // throw new HttpException('Custom error message', HttpStatus.BAD_REQUEST, {
-    //   description: 'Custom error description',
-    // });
-    //     {
-    //   "statusCode": 400,
-    //   "message": "Custom error message"
-    // }
-    //all logic should be inside service not controller and from controller we only call services methods
-    return [{ id: 1, name: 'name' }];
+  public async findAll({ page, pageSize }: { page: number; pageSize: number }) {
+    const cachedUsers = await this.redisService.getJSON<User[]>('users');
+    if (cachedUsers) return cachedUsers;
+    const dbUsers = await this.userRepository.find();
+    await this.redisService.setJSON('users', dbUsers, 300); //cache users in redis for 5minute
+    return dbUsers;
   }
 
   public async findUser(id: number) {

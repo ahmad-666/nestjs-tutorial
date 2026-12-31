@@ -17,6 +17,7 @@ import { DataResponseInterceptor } from './common/interceptors/data-response.int
 import { MailModule } from './mail/mail.module.js';
 import { UploadModule } from './upload/upload.module.js';
 import { MongooseModule } from '@nestjs/mongoose';
+import { RedisModule } from './redis/redis.module.js';
 
 const env = process.env.NODE_ENV;
 
@@ -61,6 +62,7 @@ const env = process.env.NODE_ENV;
     JwtModule,
     MailModule,
     UploadModule,
+    RedisModule,
   ],
   controllers: [AppController],
   providers: [
