@@ -1,0 +1,24 @@
+services:
+  redis:
+    image: redis:8.4
+    container_name: nestjs-redis
+    restart: unless-stopped
+    env_file:
+      - .env.development
+
+    ports:
+      - '${REDIS_HOST}:${REDIS_PORT}:${REDIS_PORT}'
+
+    volumes:
+      - redis_data:/data
+
+    command: redis-server --appendonly yes --requirepass ${REDIS_PASSWORD} --maxmemory 100mb
+
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  redis_data:

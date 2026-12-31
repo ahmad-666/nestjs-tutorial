@@ -5,9 +5,11 @@ import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { DataResponseInterceptor } from './common/interceptors/data-response.interceptor.js';
 import { NestExpressApplication } from '@nestjs/platform-express';
 import path from 'path';
+import helmet from 'helmet';
 
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
+  app.use(helmet());
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true, //if client set extra keys that are not exist in our DTO then controller will not receive those extra keys at all
@@ -33,9 +35,7 @@ async function bootstrap() {
   SwaggerModule.setup('api', app, swaggerDocument);
 
   app.useStaticAssets(path.join(process.cwd(), 'public')); //set static folder ... const app = await NestFactory.create<NestExpressApplication>(AppModule);
-  app.enableCors({
-    origin: 'http://localhost:3001',
-  });
+  app.enableCors();
   await app.listen(process.env.PORT ?? 3000);
 }
 
